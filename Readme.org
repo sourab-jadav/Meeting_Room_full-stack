@@ -1,0 +1,5 @@
+#+begin_src bash
+  npm install express pg dotenv zod bcryptjs jsonwebtoken cors
+  npm install -D typescript @types/node @types/express @types/pg @types/bcryptjs @types/jsonwebtoken @types/cors tsx
+  npx tsc --init                  # creates tsconfig.json
+#+end_src
