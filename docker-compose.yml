@@ -1,0 +1,25 @@
+# see [[id:fa915e05-3d6c-4cf5-b13e-5bb7fd345ea4]] to test this file
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: slot_booking_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_password
+      POSTGRES_DB: slot_booking
+
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U app -d slot_booking"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:
